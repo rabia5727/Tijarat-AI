@@ -1,0 +1,26 @@
+[
+  {
+    "product_id": "Widget_A",
+    "origin_country": "China",
+    "supplier_id": "SUP_01",
+    "base_cost_usd": 15.0,
+    "unit_cost_pkr": 4275.0,
+    "status": "active_transit"
+  },
+  {
+    "product_id": "Widget_B",
+    "origin_country": "USA",
+    "supplier_id": "SUP_02",
+    "base_cost_usd": 25.0,
+    "unit_cost_pkr": 7125.0,
+    "status": "in_warehouse"
+  },
+  {
+    "product_id": "Widget_C",
+    "origin_country": "China",
+    "supplier_id": "SUP_01",
+    "base_cost_usd": 5.0,
+    "unit_cost_pkr": 1425.0,
+    "status": "active_transit"
+  }
+]
