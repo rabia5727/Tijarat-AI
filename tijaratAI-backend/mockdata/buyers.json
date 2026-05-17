@@ -1,0 +1,20 @@
+[
+  {
+    "buyer_id": "BUY_001",
+    "name": "Acme Retail",
+    "email": "purchasing@acmeretail.com",
+    "active_order_skus": ["Widget_A", "Widget_B"]
+  },
+  {
+    "buyer_id": "BUY_002",
+    "name": "Global Distributors",
+    "email": "orders@globaldist.com",
+    "active_order_skus": ["Widget_C"]
+  },
+  {
+    "buyer_id": "BUY_003",
+    "name": "Local Shop",
+    "email": "contact@localshop.com",
+    "active_order_skus": ["Widget_A"]
+  }
+]

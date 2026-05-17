@@ -1,0 +1,5 @@
+Date: 2026-05-15T18:00:00Z
+Subject: Shipment Delay
+Message: Hello, we regret to inform you that there is a delay in the shipment of Widget_B.
+This is a critical issue.
+Severity: high

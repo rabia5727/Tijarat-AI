@@ -1,0 +1,5 @@
+Date: 2026-05-16T09:30:00Z
+Title: Supply Chain Disruption in Region X
+Body: A major disruption and port delay has occurred affecting the logistics network in Shenzhen.
+Products like Widget_A and Widget_C are delayed.
+The severity of this event is considered high.
