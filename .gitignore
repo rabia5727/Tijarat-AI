@@ -1,19 +1,14 @@
-# Python
-tijaratAI-backend/venv/
-tijaratAI-backend/__pycache__/
-tijaratAI-backend/models/__pycache__/
-tijaratAI-backend/routes/__pycache__/
-tijaratAI-backend/storage/__pycache__/
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# Local/token data
+# Secret Google OAuth files containing sensitive keys
+tijaratAI-backend/credentials.json
 tijaratAI-backend/token.json
 
-# Flutter
-frontend/.dart_tool/
-frontend/.flutter-plugins
-frontend/.flutter-plugins-dependencies
-frontend/.pub-cache/
-frontend/build/
+# Local Python virtual environments
+tijaratAI-backend/venv/
+tijaratAI-backend/__pycache__/
+tijaratAI-backend/**/*.pyc
+tijaratAI-backend/.env
+tijaratAI-backend/.env.*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
