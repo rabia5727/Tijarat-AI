@@ -9,7 +9,7 @@ class AnalysisProvider extends ChangeNotifier {
   String currentAgentStep = '';
   List<Map<String, dynamic>> traceLog = [];
 
-  Future<void> runAnalysis() async {
+  Future<void> runAnalysis({bool animateSteps = true}) async {
     isLoading = true;
     traceLog = [];
     result = null;
@@ -50,12 +50,20 @@ class AnalysisProvider extends ChangeNotifier {
       },
     ];
 
-    // Animate each step appearing
-    for (var step in agentSteps) {
-      currentAgentStep = '${step['agent']}: ${step['title']}';
-      traceLog.add({...step, 'status': 'running'});
+    if (animateSteps) {
+      // Animate each step appearing
+      for (var step in agentSteps) {
+        currentAgentStep = '${step['agent']}: ${step['title']}';
+        traceLog.add({...step, 'status': 'running'});
+        notifyListeners();
+        await Future.delayed(const Duration(milliseconds: 900));
+      }
+    } else {
+      // Bypass artificial delay and immediately populate the running steps for the UI
+      for (var step in agentSteps) {
+        traceLog.add({...step, 'status': 'running'});
+      }
       notifyListeners();
-      await Future.delayed(const Duration(milliseconds: 900));
     }
 
     // Step 2 — now call the real backend

@@ -68,6 +68,11 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
   
   void _startTrace() async {
     if (!mounted) return;
+    
+    // Trigger real backend analysis immediately in parallel with trace animations
+    final provider = context.read<AnalysisProvider>();
+    final analysisFuture = provider.runAnalysis(animateSteps: false);
+
     setState(() { 
       _steps[0].state = AgentState.active; 
       _steps[0].subtitle = 'Processing...';
@@ -86,10 +91,13 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
     
     // 2.2s (delta 1400ms)
     await Future.delayed(const Duration(milliseconds: 1400));
+    
+    // Await the API call results if it hasn't completed yet (guarantees data integrity)
+    await analysisFuture;
+    
     if (!mounted) return;
     setState(() {
       _steps[1].state = AgentState.complete;
-      final provider = context.read<AnalysisProvider>();
       final resolved = provider.conflictResolved;
       final trustedStock = resolved.isNotEmpty ? resolved[0]['trusted_stock']?.toString() ?? '70' : '70';
       _steps[1].subtitle = 'True stock confirmed — $trustedStock units';
@@ -103,7 +111,6 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
     if (!mounted) return;
     setState(() {
       _steps[2].state = AgentState.complete;
-      final provider = context.read<AnalysisProvider>();
       final riskCount = provider.riskTable.length;
       _steps[2].subtitle = '$riskCount SKUs mapped to risk tiers';
       _steps[3].state = AgentState.active;
@@ -154,9 +161,6 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
       _confidence = 100;
       _isComplete = true;
     });
-
-    final provider = context.read<AnalysisProvider>();
-    await provider.runAnalysis();
   }
 
   Widget _buildStepIcon(AgentStep step, int index) {
