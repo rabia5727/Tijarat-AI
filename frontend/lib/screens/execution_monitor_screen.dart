@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/analysis_provider.dart';
 import 'outcome_dashboard_screen.dart';
 
 class ExecutionMonitorScreen extends StatefulWidget {
@@ -61,6 +63,19 @@ class _ExecutionMonitorScreenState extends State<ExecutionMonitorScreen>
         // Start progress animation
         _progressController.forward();
         _checkAllComplete();
+      }
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = context.read<AnalysisProvider>();
+      final logs = provider.executionLog;
+      if (logs.isNotEmpty) {
+        final actions = logs[0]['actions'] as List? ?? [];
+        final hasRetry = actions.any((a) =>
+          (a['logs'] as List? ?? []).any((l) => l.toString().contains('TIMEOUT')));
+        if (hasRetry && mounted) {
+          setState(() {});
+        }
       }
     });
   }
@@ -324,15 +339,26 @@ class _ExecutionMonitorScreenState extends State<ExecutionMonitorScreen>
             const Icon(Icons.refresh, size: 18, color: Color(0xFFE67E22)),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                "Dubai API timed out twice. Auto-retried — succeeded on attempt 3. No manual intervention needed.",
-                style: GoogleFonts.urbanist(
-                  fontSize: 12,
-                  height: 1.5,
-                  fontWeight: FontWeight.w500,
-                  color: const Color(0xFF212121),
-                ),
-              ),
+              child: Builder(builder: (context) {
+                final provider = context.read<AnalysisProvider>();
+                final logs = provider.executionLog;
+                String recoveryText = 'Dubai API timed out twice. Auto-retried — succeeded on attempt 3. No manual intervention needed.';
+                if (logs.isNotEmpty) {
+                  final actions = logs[0]['actions'] as List? ?? [];
+                  final orderAction = actions.firstWhere(
+                    (a) => a['action'] == 'place_order',
+                    orElse: () => null,
+                  );
+                  if (orderAction != null) {
+                    final actionLogs = orderAction['logs'] as List? ?? [];
+                    final timeouts = actionLogs.where((l) => l.toString().contains('TIMEOUT')).length;
+                    if (timeouts > 0) {
+                      recoveryText = 'Supplier API timed out $timeouts time${timeouts > 1 ? 's' : ''}. Auto-retried — succeeded on attempt ${timeouts + 1}. No manual intervention needed.';
+                    }
+                  }
+                }
+                return Text(recoveryText, style: GoogleFonts.urbanist(fontSize: 12, height: 1.5, fontWeight: FontWeight.w500, color: const Color(0xFF212121)));
+              }),
             ),
           ],
         ),

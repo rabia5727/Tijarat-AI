@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/analysis_provider.dart';
 
 import 'conflict_resolution_screen.dart';
 
@@ -87,7 +89,10 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
     if (!mounted) return;
     setState(() {
       _steps[1].state = AgentState.complete;
-      _steps[1].subtitle = 'True stock confirmed — 70 units';
+      final provider = context.read<AnalysisProvider>();
+      final resolved = provider.conflictResolved;
+      final trustedStock = resolved.isNotEmpty ? resolved[0]['trusted_stock']?.toString() ?? '70' : '70';
+      _steps[1].subtitle = 'True stock confirmed — $trustedStock units';
       _steps[2].state = AgentState.active;
       _steps[2].subtitle = 'Processing...';
       _confidence = 50;
@@ -98,7 +103,9 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
     if (!mounted) return;
     setState(() {
       _steps[2].state = AgentState.complete;
-      _steps[2].subtitle = '9 SKUs mapped to risk tiers';
+      final provider = context.read<AnalysisProvider>();
+      final riskCount = provider.riskTable.length;
+      _steps[2].subtitle = '$riskCount SKUs mapped to risk tiers';
       _steps[3].state = AgentState.active;
       _steps[3].subtitle = 'Checking budget constraints...';
       _confidence = 65;
@@ -147,6 +154,9 @@ class _AgentTraceScreenState extends State<AgentTraceScreen> with TickerProvider
       _confidence = 100;
       _isComplete = true;
     });
+
+    final provider = context.read<AnalysisProvider>();
+    await provider.runAnalysis();
   }
 
   Widget _buildStepIcon(AgentStep step, int index) {

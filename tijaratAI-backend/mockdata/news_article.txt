@@ -1,5 +1,13 @@
-Date: 2026-05-16T09:30:00Z
-Title: Supply Chain Disruption in Region X
-Body: A major disruption and port delay has occurred affecting the logistics network in Shenzhen.
-Products like Widget_A and Widget_C are delayed.
-The severity of this event is considered high.
+SOURCE: Dawn Business
+DATE: May 14, 2025
+HEADLINE: Karachi Port Faces Major Backlog as Customs System Goes Offline
+
+Pakistan's busiest port, Karachi, is experiencing severe container congestion following a technical failure in the customs clearance system that began three days ago. Port authorities confirmed that over 2,400 containers are awaiting clearance, with importers warned to expect delays of 2 to 3 weeks.
+
+The backlog has sent shockwaves through Pakistan's import-dependent industries, particularly electronics and raw materials sectors. The Pakistan Business Council has urged the Federal Board of Revenue to fast-track system restoration.
+
+Simultaneously, the State Bank of Pakistan's recent 200 basis point rate hike has weakened the rupee further, with PKR trading at 307.8 against the USD — a 3-month low. This effectively increases the landed cost of all dollar-denominated imports.
+
+Industry analysts warn that small to mid-sized importers with thin inventory buffers face the highest risk of stockouts in the coming week. Electronics distributors in Lahore and Karachi have already begun rationing supplies to key buyers.
+
+Importers with UAE-based supplier relationships may be able to partially mitigate delays, as the Dubai-Karachi sea route operates on a separate terminal and is currently unaffected.

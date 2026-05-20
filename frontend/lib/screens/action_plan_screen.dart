@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/analysis_provider.dart';
 import 'execution_monitor_screen.dart';
 
 class ActionPlanScreen extends StatefulWidget {
@@ -78,8 +80,8 @@ class _ActionPlanScreenState extends State<ActionPlanScreen>
       isPlanConfirmed = true;
     });
     
-    // Slight artificial delay to show button processing state before navigating
-    await Future.delayed(const Duration(milliseconds: 600));
+    // Trigger the real execution on the backend!
+    await context.read<AnalysisProvider>().executePlan();
     
     if (!mounted) return;
     Navigator.push(
@@ -171,6 +173,16 @@ class _ActionPlanScreenState extends State<ActionPlanScreen>
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<AnalysisProvider>();
+    final beforeBudget = provider.beforeState['budget_pkr'] ?? 8000000;
+    final afterBudget = provider.afterState['budget_pkr'] ?? 4200000;
+    final budgetUsed = beforeBudget - afterBudget;
+    final riskTable = provider.riskTable;
+    final topSku = riskTable.isNotEmpty ? riskTable[0] : null;
+    final topSkuName = topSku?['sku_name'] ?? 'Samsung A15 (import)';
+    final oldCost = topSku?['old_cost_pkr'] ?? 38000;
+    final newCost = topSku?['new_cost_pkr'] ?? 42560;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF6F5F9),
       body: SafeArea(
@@ -252,7 +264,7 @@ class _ActionPlanScreenState extends State<ActionPlanScreen>
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      "Rs. 8,000,000",
+                      'Rs. ${(beforeBudget / 1000000).toStringAsFixed(1)}M',
                       style: GoogleFonts.urbanist(
                         fontSize: 12,
                         fontWeight: FontWeight.w600, // SemiBold
@@ -358,7 +370,7 @@ class _ActionPlanScreenState extends State<ActionPlanScreen>
                             ),
                           ),
                         ),
-                        price: "Rs. 14.6M",
+                        price: 'Rs. ${((beforeBudget * 1.825) / 1000000).toStringAsFixed(1)}M',
                         priceColor: const Color(0xFFFF4444),
                       ),
 
@@ -443,7 +455,7 @@ class _ActionPlanScreenState extends State<ActionPlanScreen>
                                   ),
                                 ),
                                 Text(
-                                  "Rs. 3.8M",
+                                  'Rs. ${(budgetUsed / 1000000).toStringAsFixed(1)}M',
                                   style: GoogleFonts.urbanist(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../services/api_service.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -9,18 +11,183 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  final _nameController = TextEditingController(text: "Zain Ul Abidin");
-  final _emailController = TextEditingController(text: "zain.advisor@tijarat.ai");
+  bool _isLoading = true;
+  String? _errorMessage;
+  
+  final _formKey = GlobalKey<FormState>();
+  
+  final _nameController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _cityController = TextEditingController();
+  final _budgetController = TextEditingController();
+  final _emailController = TextEditingController();
+  
+  String? _selectedCity;
+  List<String> _selectedCategories = [];
+  List<String> _selectedOrigins = [];
+  
+  final List<String> _cities = ['Lahore', 'Karachi', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan'];
+  final List<String> _categories = ['Electronics', 'Raw Materials', 'Machinery', 'Textiles'];
+  final List<String> _origins = ['China', 'UAE', 'USA', 'Japan'];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfileData();
+  }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _phoneController.dispose();
+    _cityController.dispose();
+    _budgetController.dispose();
     _emailController.dispose();
     super.dispose();
   }
 
+  Future<void> _loadProfileData() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+    
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final phone = prefs.getString('user_phone');
+      
+      if (phone != null) {
+        try {
+          final response = await ApiService.getUserProfile(phone);
+          if (response['success'] == true && response['data'] != null) {
+            final profile = response['data'];
+            _updateControllersFromProfile(profile);
+            setState(() {
+              _isLoading = false;
+            });
+            return;
+          }
+        } catch (e) {
+          print('Backend fetch failed, using local data: $e');
+        }
+        
+        _loadFromSharedPreferences(prefs);
+      } else {
+        _setDefaultValues();
+      }
+      
+      setState(() {
+        _isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        _errorMessage = 'Failed to load profile: $e';
+        _isLoading = false;
+      });
+    }
+  }
+  
+  void _loadFromSharedPreferences(SharedPreferences prefs) {
+    _nameController.text = prefs.getString('user_name') ?? 'Ahmed Khan';
+    _phoneController.text = prefs.getString('user_phone') ?? '+923001234567';
+    _cityController.text = prefs.getString('user_city') ?? 'Lahore';
+    _budgetController.text = prefs.getString('user_budget') ?? '8,000,000';
+    _emailController.text = prefs.getString('user_email') ?? 'ahmed.khan@tijarat.ai';
+    _selectedCity = _cityController.text;
+    _selectedCategories = prefs.getStringList('user_categories') ?? ['Electronics', 'Raw Materials'];
+    _selectedOrigins = prefs.getStringList('user_origins') ?? ['China', 'UAE'];
+  }
+  
+  void _updateControllersFromProfile(Map<String, dynamic> profile) {
+    _nameController.text = profile['name'] as String? ?? 'Ahmed Khan';
+    _phoneController.text = profile['phone'] as String? ?? '+923001234567';
+    _cityController.text = profile['city'] as String? ?? 'Lahore';
+    _budgetController.text = profile['budget'] as String? ?? '8,000,000';
+    _emailController.text = profile['email'] as String? ?? 'ahmed.khan@tijarat.ai';
+    _selectedCity = _cityController.text;
+    _selectedCategories = List<String>.from(profile['categories'] ?? ['Electronics', 'Raw Materials']);
+    _selectedOrigins = List<String>.from(profile['origins'] ?? ['China', 'UAE']);
+  }
+  
+  void _setDefaultValues() {
+    _nameController.text = 'Ahmed Khan';
+    _phoneController.text = '+923001234567';
+    _cityController.text = 'Lahore';
+    _budgetController.text = '8,000,000';
+    _emailController.text = 'ahmed.khan@tijarat.ai';
+    _selectedCity = 'Lahore';
+    _selectedCategories = ['Electronics', 'Raw Materials'];
+    _selectedOrigins = ['China', 'UAE'];
+  }
+
+  Future<void> _saveProfile() async {
+    if (!_formKey.currentState!.validate()) return;
+    
+    setState(() {
+      _isLoading = true;
+    });
+    
+    try {
+      // 🔥 Create properly typed variables
+      final String name = _nameController.text.trim();
+      final String phone = _phoneController.text;
+      final String city = _selectedCity ?? _cityController.text;
+      final String budget = _budgetController.text.trim();
+      final String email = _emailController.text.trim();
+      final List<String> categories = _selectedCategories;
+      final List<String> origins = _selectedOrigins;
+      
+      final profileData = {
+        'phone': phone,
+        'name': name,
+        'city': city,
+        'budget': budget,
+        'categories': categories,
+        'origins': origins,
+        'email': email,
+      };
+      
+      // Save to SharedPreferences
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_name', name);
+      await prefs.setString('user_phone', phone);
+      await prefs.setString('user_city', city);
+      await prefs.setString('user_budget', budget);
+      await prefs.setString('user_email', email);
+      await prefs.setStringList('user_categories', categories);
+      await prefs.setStringList('user_origins', origins);
+      
+      // Try to save to backend
+      try {
+        await ApiService.saveUserProfile(profileData);
+      } catch (e) {
+        print('Backend save failed: $e');
+      }
+      
+      if (!mounted) return;
+      
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Profile updated successfully!"),
+          backgroundColor: Color(0xFF212121),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      
+      Navigator.pop(context, true);
+    } catch (e) {
+      setState(() {
+        _errorMessage = 'Failed to save profile: $e';
+        _isLoading = false;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    // ... rest of your build method (same as before)
+    // Just make sure the save button calls _saveProfile
+    
     return Scaffold(
       backgroundColor: const Color(0xFFF6F5F9),
       appBar: AppBar(
@@ -39,123 +206,94 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            Stack(
-              alignment: Alignment.bottomRight,
-              children: [
-                const CircleAvatar(
-                  radius: 50,
-                  backgroundColor: Color(0xFF212121),
-                  child: Text(
-                    "ZA",
-                    style: TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.bold),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFEFFDA3),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.camera_alt, size: 16, color: Color(0xFF212121)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: const Color(0xFFD7DECA),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                "Advisor Tier: Premium",
-                style: GoogleFonts.urbanist(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF2a4a1a),
-                ),
-              ),
-            ),
-            const SizedBox(height: 32),
-            _buildTextField("Full Name", _nameController),
-            const SizedBox(height: 16),
-            _buildTextField("Email Address", _emailController),
-            const SizedBox(height: 32),
-            SizedBox(
-              width: double.infinity,
-              height: 52,
-              child: ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text("Profile updated successfully", style: GoogleFonts.urbanist(fontWeight: FontWeight.bold, color: Colors.white)),
-                      backgroundColor: const Color(0xFF212121),
-                      behavior: SnackBarBehavior.floating,
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator(color: Color(0xFF212121)))
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(20.0),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    // Name
+                    TextFormField(
+                      controller: _nameController,
+                      decoration: const InputDecoration(labelText: 'Full Name'),
+                      validator: (v) => v?.isEmpty == true ? 'Enter name' : null,
                     ),
-                  );
-                  Navigator.pop(context);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF212121),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  elevation: 0,
-                ),
-                child: Text(
-                  "Save Changes",
-                  style: GoogleFonts.urbanist(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFFEFFDA3),
-                  ),
+                    const SizedBox(height: 16),
+                    // Phone
+                    TextFormField(
+                      controller: _phoneController,
+                      readOnly: true,
+                      decoration: const InputDecoration(labelText: 'Phone Number'),
+                    ),
+                    const SizedBox(height: 16),
+                    // City Dropdown
+                    DropdownButtonFormField<String>(
+                      value: _selectedCity,
+                      items: _cities.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+                      onChanged: (v) => setState(() => _selectedCity = v),
+                      decoration: const InputDecoration(labelText: 'City'),
+                    ),
+                    const SizedBox(height: 16),
+                    // Budget
+                    TextFormField(
+                      controller: _budgetController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(labelText: 'Monthly Budget (PKR)'),
+                    ),
+                    const SizedBox(height: 16),
+                    // Email
+                    TextFormField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(labelText: 'Email'),
+                    ),
+                    const SizedBox(height: 24),
+                    // Categories
+                    const Text('Product Categories'),
+                    Wrap(
+                      children: _categories.map((c) => FilterChip(
+                        label: Text(c),
+                        selected: _selectedCategories.contains(c),
+                        onSelected: (s) {
+                          setState(() {
+                            if (s) {
+                              _selectedCategories.add(c);
+                            } else {
+                              _selectedCategories.remove(c);
+                            }
+                          });
+                        },
+                      )).toList(),
+                    ),
+                    const SizedBox(height: 16),
+                    // Origins
+                    const Text('Import Origins'),
+                    Wrap(
+                      children: _origins.map((o) => FilterChip(
+                        label: Text(o),
+                        selected: _selectedOrigins.contains(o),
+                        onSelected: (s) {
+                          setState(() {
+                            if (s) {
+                              _selectedOrigins.add(o);
+                            } else {
+                              _selectedOrigins.remove(o);
+                            }
+                          });
+                        },
+                      )).toList(),
+                    ),
+                    const SizedBox(height: 32),
+                    ElevatedButton(
+                      onPressed: _saveProfile,
+                      child: const Text('Save Changes'),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTextField(String label, TextEditingController controller) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.urbanist(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: const Color(0xFF212121),
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextFormField(
-          controller: controller,
-          style: GoogleFonts.urbanist(fontSize: 15, color: const Color(0xFF212121)),
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE6EFEF)),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFF212121)),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

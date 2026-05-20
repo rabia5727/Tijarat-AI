@@ -1,26 +1,26 @@
-[
-  {
-    "product_id": "Widget_A",
-    "origin_country": "China",
-    "supplier_id": "SUP_01",
-    "base_cost_usd": 15.0,
-    "unit_cost_pkr": 4275.0,
-    "status": "active_transit"
+{
+  "business": {
+    "name": "Ahmed Khan Traders",
+    "owner": "Ahmed Khan",
+    "city": "Lahore",
+    "categories": ["Electronics", "Raw Materials"],
+    "emergency_budget_cap_pkr": 8000000
   },
-  {
-    "product_id": "Widget_B",
-    "origin_country": "USA",
-    "supplier_id": "SUP_02",
-    "base_cost_usd": 25.0,
-    "unit_cost_pkr": 7125.0,
-    "status": "in_warehouse"
-  },
-  {
-    "product_id": "Widget_C",
-    "origin_country": "China",
-    "supplier_id": "SUP_01",
-    "base_cost_usd": 5.0,
-    "unit_cost_pkr": 1425.0,
-    "status": "active_transit"
-  }
-]
+  "skus": [
+    { "sku_id": "SKU001", "name": "Samsung A15 (import)", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 70, "reorder_point": 150, "unit_cost_pkr": 38000, "base_cost_usd": 123.5, "sell_price_pkr": 44000, "monthly_demand": 400, "in_transit": 800, "transit_eta_days": 22, "supplier_id": "SUP001", "transit_status": "active_transit", "risk": "critical" },
+    { "sku_id": "SKU002", "name": "Samsung A05 (import)", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 210, "reorder_point": 100, "unit_cost_pkr": 28000, "base_cost_usd": 91.0, "sell_price_pkr": 33000, "monthly_demand": 250, "in_transit": 500, "transit_eta_days": 22, "supplier_id": "SUP001", "transit_status": "active_transit", "risk": "high" },
+    { "sku_id": "SKU003", "name": "Xiaomi Redmi 13C", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 95, "reorder_point": 80, "unit_cost_pkr": 32000, "base_cost_usd": 104.0, "sell_price_pkr": 37500, "monthly_demand": 180, "in_transit": 300, "transit_eta_days": 25, "supplier_id": "SUP001", "transit_status": "active_transit", "risk": "high" },
+    { "sku_id": "SKU004", "name": "USB-C cables bulk (100pc)", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 45, "reorder_point": 50, "unit_cost_pkr": 320, "base_cost_usd": 1.04, "sell_price_pkr": 480, "monthly_demand": 200, "in_transit": 400, "transit_eta_days": 20, "supplier_id": "SUP001", "transit_status": "active_transit", "risk": "high" },
+    { "sku_id": "SKU005", "name": "LED strip 5m roll", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 130, "reorder_point": 60, "unit_cost_pkr": 1850, "base_cost_usd": 6.01, "sell_price_pkr": 2500, "monthly_demand": 120, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP001", "transit_status": "no_transit", "risk": "delayed" },
+    { "sku_id": "SKU006", "name": "Power bank 20000mAh", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 55, "reorder_point": 40, "unit_cost_pkr": 4200, "base_cost_usd": 13.64, "sell_price_pkr": 5800, "monthly_demand": 90, "in_transit": 200, "transit_eta_days": 22, "supplier_id": "SUP001", "transit_status": "active_transit", "risk": "high" },
+    { "sku_id": "SKU007", "name": "Bluetooth earbuds (import)", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 180, "reorder_point": 100, "unit_cost_pkr": 2800, "base_cost_usd": 9.09, "sell_price_pkr": 3900, "monthly_demand": 150, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP001", "transit_status": "no_transit", "risk": "low" },
+    { "sku_id": "SKU008", "name": "CCTV camera 1080p", "category": "Electronics", "origin": "UAE", "origin_country": "UAE", "stock": 40, "reorder_point": 30, "unit_cost_pkr": 8500, "base_cost_usd": 27.6, "sell_price_pkr": 11000, "monthly_demand": 60, "in_transit": 120, "transit_eta_days": 7, "supplier_id": "SUP002", "transit_status": "active_transit", "risk": "low" },
+    { "sku_id": "SKU009", "name": "Solar panel 150W", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 25, "reorder_point": 20, "unit_cost_pkr": 18500, "base_cost_usd": 60.1, "sell_price_pkr": 23000, "monthly_demand": 40, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP001", "transit_status": "no_transit", "risk": "delayed" },
+    { "sku_id": "SKU010", "name": "Extension board 4-socket", "category": "Electronics", "origin": "China", "origin_country": "China", "stock": 320, "reorder_point": 100, "unit_cost_pkr": 650, "base_cost_usd": 2.11, "sell_price_pkr": 950, "monthly_demand": 200, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP001", "transit_status": "no_transit", "risk": "low" },
+    { "sku_id": "SKU011", "name": "PVC resin 25kg bag", "category": "Raw Materials", "origin": "China", "origin_country": "China", "stock": 180, "reorder_point": 200, "unit_cost_pkr": 4200, "base_cost_usd": 13.64, "sell_price_pkr": 5100, "monthly_demand": 300, "in_transit": 600, "transit_eta_days": 23, "supplier_id": "SUP001", "transit_status": "active_transit", "risk": "critical" },
+    { "sku_id": "SKU012", "name": "Epoxy resin 1L", "category": "Raw Materials", "origin": "Pakistan", "origin_country": "Pakistan", "stock": 450, "reorder_point": 100, "unit_cost_pkr": 2900, "base_cost_usd": 0, "sell_price_pkr": 3700, "monthly_demand": 180, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP003", "transit_status": "no_transit", "risk": "safe" },
+    { "sku_id": "SKU013", "name": "HDPE granules 50kg", "category": "Raw Materials", "origin": "UAE", "origin_country": "UAE", "stock": 90, "reorder_point": 150, "unit_cost_pkr": 9800, "base_cost_usd": 31.83, "sell_price_pkr": 12000, "monthly_demand": 120, "in_transit": 240, "transit_eta_days": 8, "supplier_id": "SUP002", "transit_status": "active_transit", "risk": "low" },
+    { "sku_id": "SKU014", "name": "Polypropylene 25kg", "category": "Raw Materials", "origin": "China", "origin_country": "China", "stock": 60, "reorder_point": 100, "unit_cost_pkr": 5500, "base_cost_usd": 17.87, "sell_price_pkr": 6800, "monthly_demand": 140, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP001", "transit_status": "no_transit", "risk": "delayed" },
+    { "sku_id": "SKU015", "name": "ABS plastic 25kg", "category": "Raw Materials", "origin": "China", "origin_country": "China", "stock": 200, "reorder_point": 80, "unit_cost_pkr": 6200, "base_cost_usd": 20.13, "sell_price_pkr": 7800, "monthly_demand": 100, "in_transit": 0, "transit_eta_days": 0, "supplier_id": "SUP001", "transit_status": "no_transit", "risk": "low" }
+  ]
+}

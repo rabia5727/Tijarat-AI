@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-05-16T11:00:00Z",
+  "timestamp": "2026-05-20T10:12:00.800639",
   "rates": [
     {
       "currency_pair": "USD/PKR",
-      "rate": 300.50,
+      "rate": 278.72,
       "event_type": "rate_change",
       "affected_products": [
         "Widget_A",
         "Widget_C"
       ],
       "severity": "high",
-      "timestamp": "2026-05-16T11:00:00Z"
+      "timestamp": "2026-05-20T10:12:00.800657"
     }
   ]
 }

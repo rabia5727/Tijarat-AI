@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'otp_verification_screen.dart';
+import 'profile_setup_screen.dart';
 
 class PhoneInputScreen extends StatefulWidget {
   const PhoneInputScreen({super.key});
@@ -13,27 +14,19 @@ class PhoneInputScreen extends StatefulWidget {
 class _PhoneInputScreenState extends State<PhoneInputScreen> {
   final _phoneController = TextEditingController();
 
-  void _onContinue() {
-    final phone = _phoneController.text.trim();
-    if (phone.isNotEmpty) {
-      // Demo mode: Any phone number works
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => OtpVerificationScreen(phone: '+92 $phone')),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Please enter a phone number", style: GoogleFonts.urbanist(fontWeight: FontWeight.bold, color: Colors.white)),
-          backgroundColor: const Color(0xFFFF4444),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
+  @override
+  void initState() {
+    super.initState();
+    _phoneController.addListener(_onPhoneChanged);
+  }
+
+  void _onPhoneChanged() {
+    setState(() {});
   }
 
   @override
   void dispose() {
+    _phoneController.removeListener(_onPhoneChanged);
     _phoneController.dispose();
     super.dispose();
   }
@@ -118,14 +111,21 @@ class _PhoneInputScreenState extends State<PhoneInputScreen> {
                       child: TextFormField(
                         controller: _phoneController,
                         keyboardType: TextInputType.phone,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(10),
+                        ],
                         style: GoogleFonts.urbanist(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF212121),
                         ),
                         decoration: InputDecoration(
+                          counterText: "",
                           hintText: "3XX XXXXXXX",
-                          hintStyle: GoogleFonts.urbanist(color: const Color(0xFF212121).withOpacity(0.4)),
+                          hintStyle: GoogleFonts.urbanist(
+                            color: const Color(0xFF212121).withOpacity(0.4),
+                          ),
                           filled: true,
                           fillColor: const Color(0xFFE6EFEF),
                           border: OutlineInputBorder(
@@ -143,10 +143,26 @@ class _PhoneInputScreenState extends State<PhoneInputScreen> {
               SizedBox(
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: _onContinue,
+                  onPressed: _phoneController.text.length == 10
+                      ? () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ProfileSetupScreen(
+                                phone: '+92${_phoneController.text}',
+                              ),
+                            ),
+                          );
+                        }
+                      : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF212121),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    backgroundColor: _phoneController.text.length == 10
+                        ? const Color(0xFF212121)
+                        : const Color(0xFF212121).withOpacity(0.5),
+                    disabledBackgroundColor: const Color(0xFF212121).withOpacity(0.3),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                     elevation: 0,
                   ),
                   child: Text(
@@ -154,7 +170,9 @@ class _PhoneInputScreenState extends State<PhoneInputScreen> {
                     style: GoogleFonts.urbanist(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFFEFFDA3),
+                      color: _phoneController.text.length == 10
+                          ? const Color(0xFFEFFDA3)
+                          : const Color(0xFFEFFDA3).withOpacity(0.5),
                     ),
                   ),
                 ),

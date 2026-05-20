@@ -1,15 +1,165 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../widgets/bottom_nav_bar.dart';
+import '../services/api_service.dart';
 import 'home_dashboard_screen.dart';
 import 'profile_screen.dart';
 import 'security_screen.dart';
 import 'language_screen.dart';
 import 'phone_input_screen.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  Map<String, dynamic> _userProfile = {};
+  bool _isLoading = true;
+  bool _notificationsEnabled = true;
+  String _selectedLanguage = 'English (US)';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAllSettings();
+  }
+
+  // 🔥 FIXED: Set _isLoading = false after loading completes
+  Future<void> _loadAllSettings() async {
+    await Future.wait([
+      _loadUserProfile(),
+      _loadNotificationSetting(),
+      _loadLanguage(),
+    ]);
+    
+    // ✅ CRITICAL: Set loading to false
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _loadUserProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final phone = prefs.getString('user_phone');
+    
+    if (phone != null) {
+      try {
+        final response = await ApiService.getUserProfile(phone);
+        if (response['success'] == true && response['data'] != null) {
+          final profile = response['data'];
+          _userProfile = {
+            'name': profile['name'] ?? 'Ahmed Khan',
+            'phone': profile['phone'] ?? phone,
+            'email': profile['email'] ?? 'ahmed.khan@tijarat.ai',
+            'city': profile['city'] ?? 'Lahore',
+            'budget': profile['budget'] ?? '8,000,000',
+            'categories': profile['categories'] ?? ['Electronics', 'Raw Materials'],
+            'origins': profile['origins'] ?? ['China', 'UAE'],
+          };
+          return;
+        }
+      } catch (e) {
+        print('Backend fetch failed: $e');
+      }
+    }
+    
+    // Fallback to SharedPreferences
+    _userProfile = {
+      'name': prefs.getString('user_name') ?? 'Ahmed Khan',
+      'phone': prefs.getString('user_phone') ?? '+923001234567',
+      'email': prefs.getString('user_email') ?? 'ahmed.khan@tijarat.ai',
+      'city': prefs.getString('user_city') ?? 'Lahore',
+      'budget': prefs.getString('user_budget') ?? '8,000,000',
+      'categories': prefs.getStringList('user_categories') ?? ['Electronics', 'Raw Materials'],
+      'origins': prefs.getStringList('user_origins') ?? ['China', 'UAE'],
+    };
+  }
+
+  Future<void> _loadNotificationSetting() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted) {
+      setState(() {
+        _notificationsEnabled = prefs.getBool('notifications_enabled') ?? true;
+      });
+    }
+  }
+
+  Future<void> _loadLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (mounted) {
+      setState(() {
+        _selectedLanguage = prefs.getString('user_language') ?? 'English (US)';
+      });
+    }
+  }
+
+  String _getInitials(String name) {
+    List<String> nameParts = name.trim().split(' ');
+    if (nameParts.length >= 2) {
+      return '${nameParts[0][0]}${nameParts[1][0]}'.toUpperCase();
+    } else if (nameParts.isNotEmpty) {
+      return nameParts[0][0].toUpperCase();
+    }
+    return 'U';
+  }
+
+  void _saveNotificationSetting(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('notifications_enabled', value);
+    if (mounted) {
+      setState(() {
+        _notificationsEnabled = value;
+      });
+    }
+  }
+
+  void _saveLanguage(String language) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('user_language', language);
+    if (mounted) {
+      setState(() {
+        _selectedLanguage = language;
+      });
+    }
+  }
+
+  void _onLogout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("Log Out", style: GoogleFonts.urbanist(fontWeight: FontWeight.bold)),
+        content: Text("Are you sure you want to log out?", style: GoogleFonts.urbanist()),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text("Cancel", style: GoogleFonts.urbanist(color: const Color(0xFF212121))),
+          ),
+          TextButton(
+            onPressed: () async {
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.clear();
+              if (!context.mounted) return;
+              Navigator.pop(context);
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const PhoneInputScreen()),
+                (route) => false,
+              );
+            },
+            child: Text("Log Out", style: GoogleFonts.urbanist(color: const Color(0xFFFF4444), fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildSectionLabel(String text) {
     return Padding(
@@ -66,37 +216,20 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  void _onLogout(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text("Log Out", style: GoogleFonts.urbanist(fontWeight: FontWeight.bold)),
-        content: Text("Are you sure you want to log out?", style: GoogleFonts.urbanist()),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text("Cancel", style: GoogleFonts.urbanist(color: const Color(0xFF212121))),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context); // Close dialog
-              // Navigate to login screen
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(builder: (_) => const PhoneInputScreen()),
-                (route) => false,
-              );
-            },
-            child: Text("Log Out", style: GoogleFonts.urbanist(color: const Color(0xFFFF4444), fontWeight: FontWeight.bold)),
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    // Show loading indicator while data is being fetched
+    if (_isLoading) {
+      return const Scaffold(
+        backgroundColor: Color(0xFFF6F5F9),
+        body: Center(
+          child: CircularProgressIndicator(
+            color: Color(0xFF212121),
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFF6F5F9),
       appBar: AppBar(
@@ -135,10 +268,13 @@ class SettingsScreen extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 28,
-                    backgroundColor: Color(0xFF212121),
-                    child: Text("ZA", style: TextStyle(fontSize: 14, color: Colors.white)),
+                    backgroundColor: const Color(0xFF212121),
+                    child: Text(
+                      _getInitials(_userProfile['name']),
+                      style: const TextStyle(fontSize: 14, color: Colors.white),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -146,7 +282,7 @@ class SettingsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Zain Ul Abidin",
+                          _userProfile['name'].toUpperCase(),
                           style: GoogleFonts.urbanist(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -170,7 +306,7 @@ class SettingsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          "zain.advisor@tijarat.ai",
+                          _userProfile['email'],
                           style: GoogleFonts.urbanist(
                             fontSize: 12,
                             color: const Color(0xFF212121).withOpacity(0.6),
@@ -181,13 +317,17 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   IconButton(
                     icon: Icon(Icons.edit_outlined, color: const Color(0xFF212121).withOpacity(0.6)),
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const ProfileScreen()),
+                      ).then((_) => _loadAllSettings());
+                    },
                   ),
                 ],
               ),
             ),
 
-            // ACCOUNT SECTION
             _buildSectionLabel("ACCOUNT"),
             _buildListTile(
               icon: Icons.person_outline,
@@ -196,7 +336,7 @@ class SettingsScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const ProfileScreen()),
-                );
+                ).then((_) => _loadAllSettings());
               },
             ),
             _buildListTile(
@@ -210,15 +350,14 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
 
-            // PREFERENCES SECTION
             _buildSectionLabel("PREFERENCES"),
             _buildListTile(
               icon: Icons.notifications_outlined,
               title: "Push Notifications",
               subtitle: "Daily market summaries",
               trailing: Switch(
-                value: true,
-                onChanged: (v) {},
+                value: _notificationsEnabled,
+                onChanged: (value) => _saveNotificationSetting(value),
                 activeColor: const Color(0xFF212121),
               ),
             ),
@@ -226,7 +365,7 @@ class SettingsScreen extends StatelessWidget {
               icon: Icons.translate,
               title: "Language",
               trailing: Text(
-                "English (US)",
+                _selectedLanguage,
                 style: GoogleFonts.urbanist(
                   fontSize: 13,
                   color: const Color(0xFF212121).withOpacity(0.6),
@@ -235,12 +374,16 @@ class SettingsScreen extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const LanguageScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => LanguageScreen(
+                      onLanguageSelected: _saveLanguage,
+                      currentLanguage: _selectedLanguage,
+                    ),
+                  ),
                 );
               },
             ),
 
-            // CONNECTIONS SECTION
             _buildSectionLabel("CONNECTIONS"),
             _buildListTile(
               icon: Icons.storage_outlined,
@@ -256,7 +399,7 @@ class SettingsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      "04",
+                      "${(_userProfile['categories'] as List).length + (_userProfile['origins'] as List).length}",
                       style: GoogleFonts.urbanist(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -268,17 +411,11 @@ class SettingsScreen extends StatelessWidget {
                   const Icon(Icons.chevron_right, color: Color(0xFF212121)),
                 ],
               ),
-              onTap: () {
-                // Navigator.push(
-                //   context,
-                //   MaterialPageRoute(builder: (_) => const ConnectedDataSourcesScreen()),
-                // );
-              },
+              onTap: () {},
             ),
 
             const SizedBox(height: 24),
             
-            // LOG OUT BUTTON
             OutlinedButton(
               onPressed: () => _onLogout(context),
               style: OutlinedButton.styleFrom(
@@ -298,7 +435,6 @@ class SettingsScreen extends StatelessWidget {
 
             const SizedBox(height: 12),
             
-            // VERSION TEXT
             Center(
               child: Text(
                 "TIJARATAI VERSION 2.4.0 (BUILD 102)",

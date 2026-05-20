@@ -1,47 +1,52 @@
-[
-  {
-    "supplier_id": "SUP_01",
-    "name": "Shenzhen Manufacturing",
-    "country": "China",
-    "status": "available",
-    "lead_days": 14,
-    "product_ids": [
-      "Widget_A",
-      "Widget_C"
-    ],
-    "api_endpoint": "https://api.shenzhen-manufacturing.com/v1/orders"
-  },
-  {
-    "supplier_id": "SUP_02",
-    "name": "American Widgets Co.",
-    "country": "USA",
-    "status": "available",
-    "lead_days": 5,
-    "product_ids": [
-      "Widget_B"
-    ],
-    "api_endpoint": "https://api.americanwidgets.com/orders"
-  },
-  {
-    "supplier_id": "SUP_03",
-    "name": "Vietnam Electronics",
-    "country": "Vietnam",
-    "status": "available",
-    "lead_days": 7,
-    "product_ids": [
-      "Widget_A"
-    ],
-    "api_endpoint": "https://api.vietnamelectronics.vn/order"
-  },
-  {
-    "supplier_id": "SUP_04",
-    "name": "Malaysia Corp",
-    "country": "Malaysia",
-    "status": "delayed",
-    "lead_days": 21,
-    "product_ids": [
-      "Widget_A"
-    ],
-    "api_endpoint": "https://api.malaysiacorp.my/submit"
-  }
-]
+{
+  "suppliers": [
+    {
+      "supplier_id": "SUP001",
+      "name": "Shenzhen TechTrade Co.",
+      "country": "China",
+      "city": "Shenzhen",
+      "reliability_score": 4.2,
+      "avg_lead_days": 18,
+      "lead_days": 22,
+      "status": "delayed",
+      "delay_reason": "Karachi port backlog",
+      "contact_email": "orders@sztrade.cn",
+      "api_endpoint": "https://mock-supplier-api.sztrade.cn/orders",
+      "currency": "USD",
+      "min_order_usd": 2000,
+      "product_ids": ["SKU001","SKU002","SKU003","SKU004","SKU005","SKU006","SKU007","SKU009","SKU010","SKU011","SKU014","SKU015"]
+    },
+    {
+      "supplier_id": "SUP002",
+      "name": "Al-Futtaim Trading LLC",
+      "country": "UAE",
+      "city": "Dubai",
+      "reliability_score": 4.7,
+      "avg_lead_days": 5,
+      "lead_days": 5,
+      "status": "available",
+      "delay_reason": null,
+      "contact_email": "supply@alfuttaim.ae",
+      "api_endpoint": "https://mock-supplier-api.alfuttaim.ae/orders",
+      "currency": "AED",
+      "min_order_usd": 1000,
+      "product_ids": ["SKU001","SKU002","SKU003","SKU006","SKU008","SKU011","SKU013"]
+    },
+    {
+      "supplier_id": "SUP003",
+      "name": "Lahore Chemical Industries",
+      "country": "Pakistan",
+      "city": "Lahore",
+      "reliability_score": 4.5,
+      "avg_lead_days": 2,
+      "lead_days": 2,
+      "status": "available",
+      "delay_reason": null,
+      "contact_email": "sales@lci.com.pk",
+      "api_endpoint": "https://mock-supplier-api.lci.com.pk/orders",
+      "currency": "PKR",
+      "min_order_usd": 0,
+      "product_ids": ["SKU012"]
+    }
+  ]
+}

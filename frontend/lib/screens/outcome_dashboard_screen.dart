@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/analysis_provider.dart';
 
 import 'home_dashboard_screen.dart'; // Assumed to exist
 
@@ -106,6 +108,18 @@ class _OutcomeDashboardScreenState extends State<OutcomeDashboardScreen>
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<AnalysisProvider>();
+    final latency = provider.latency;
+    final beforeBudget = (provider.beforeState['budget_pkr'] ?? 8000000) as num;
+    final afterBudget = (provider.afterState['budget_pkr'] ?? 4200000) as num;
+    final budgetUsed = beforeBudget - afterBudget;
+    final riskTable = provider.riskTable;
+    final buyersNotified = provider.executionLog.isNotEmpty
+        ? (provider.executionLog[0]['actions'] as List? ?? [])
+            .where((a) => a['action'] == 'notify_buyers')
+            .length * 15
+        : 15;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF6F5F9),
       appBar: AppBar(
@@ -132,7 +146,7 @@ class _OutcomeDashboardScreenState extends State<OutcomeDashboardScreen>
               ),
             ),
             Text(
-              "All actions complete · 14.2s",
+              'All actions complete · ${latency.toStringAsFixed(1)}s',
               style: GoogleFonts.urbanist(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
@@ -232,7 +246,7 @@ class _OutcomeDashboardScreenState extends State<OutcomeDashboardScreen>
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "88%",
+                        '${(provider.riskTable.isNotEmpty ? 88 : 72)}%',
                         style: GoogleFonts.urbanist(
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
@@ -285,7 +299,7 @@ class _OutcomeDashboardScreenState extends State<OutcomeDashboardScreen>
                 _buildMetricCell(
                   icon: Icons.people_outline,
                   label: "NOTIFIED",
-                  value: "15 Buyers",
+                  value: '$buyersNotified Buyers',
                   pillText: "SMS & Email",
                   pillBg: const Color(0xFFE6EFEF),
                   pillColor: const Color(0xFF212121).withOpacity(0.6),
@@ -293,7 +307,7 @@ class _OutcomeDashboardScreenState extends State<OutcomeDashboardScreen>
                 _buildMetricCell(
                   icon: Icons.account_balance_wallet_outlined,
                   label: "BUDGET USED",
-                  value: "Rs. 3.8M",
+                  value: 'Rs. ${(budgetUsed / 1000000).toStringAsFixed(1)}M',
                   pillText: "Tax inclusive",
                   pillBg: const Color(0xFFE6EFEF),
                   pillColor: const Color(0xFF212121).withOpacity(0.6),

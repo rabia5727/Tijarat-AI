@@ -1,5 +1,25 @@
-Date: 2026-05-15T18:00:00Z
-Subject: Shipment Delay
-Message: Hello, we regret to inform you that there is a delay in the shipment of Widget_B.
-This is a critical issue.
-Severity: high
+From: orders@sztrade.cn
+To: ahmed@aktraders.pk
+Date: 2025-05-14 05:12 AM
+Subject: Shipment Delay Notice - Order #SZ-8821
+
+Dear Ahmed bhai,
+
+We hope this message finds you well.
+
+We regret to inform you that your pending shipment (Order #SZ-8821) has been affected by the ongoing port congestion at Karachi. As you may be aware, Pakistani customs authorities have reported a system downtime causing significant container backlogs.
+
+Your shipment details:
+- Order: #SZ-8821
+- Contents: Samsung A15 x800, Samsung A05 x500, PVC resin x600 bags
+- Original ETA: May 21, 2025
+- Revised ETA: June 6-9, 2025 (22-25 days additional delay)
+
+We are monitoring the situation closely. Please let us know if you need us to explore alternate routing via Dubai or air freight for urgent items.
+
+We apologize for the inconvenience.
+
+Best regards,
+Zhang Wei
+Shenzhen TechTrade Co.
+orders@sztrade.cn

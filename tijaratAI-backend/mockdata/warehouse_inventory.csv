@@ -1,4 +1,16 @@
-timestamp,product_id,stock_level,daily_sales_velocity
-2026-05-16T10:00:00Z,Widget_A,150,10
-2026-05-14T10:00:00Z,Widget_B,300,20
-2026-05-16T10:00:00Z,Widget_C,50,5
+sku_id,sku_name,stock_quantity,daily_sales_velocity,last_updated,location,notes
+SKU001,Samsung A15 (import),450,190,2025-05-11T00:00:00Z,Warehouse A - Shelf 3,No reorder needed
+SKU002,Samsung A05 (import),210,95,2025-05-11T00:00:00Z,Warehouse A - Shelf 4,Sufficient stock
+SKU003,Xiaomi Redmi 13C,95,42,2025-05-11T00:00:00Z,Warehouse A - Shelf 5,Monitor closely
+SKU004,USB-C cables bulk (100pc),45,18,2025-05-11T00:00:00Z,Warehouse B - Shelf 1,Low stock
+SKU005,LED strip 5m roll,130,15,2025-05-11T00:00:00Z,Warehouse B - Shelf 2,OK
+SKU006,Power bank 20000mAh,55,12,2025-05-11T00:00:00Z,Warehouse A - Shelf 6,OK
+SKU007,Bluetooth earbuds (import),180,20,2025-05-11T00:00:00Z,Warehouse A - Shelf 7,Sufficient
+SKU008,CCTV camera 1080p,40,8,2025-05-11T00:00:00Z,Warehouse B - Shelf 3,OK
+SKU009,Solar panel 150W,25,5,2025-05-11T00:00:00Z,Warehouse C - Shelf 1,Low
+SKU010,Extension board 4-socket,320,25,2025-05-11T00:00:00Z,Warehouse B - Shelf 4,Overstocked
+SKU011,PVC resin 25kg bag,180,30,2025-05-11T00:00:00Z,Warehouse C - Shelf 2,OK
+SKU012,Epoxy resin 1L,450,20,2025-05-11T00:00:00Z,Warehouse C - Shelf 3,Good
+SKU013,HDPE granules 50kg,90,15,2025-05-11T00:00:00Z,Warehouse C - Shelf 4,Monitor
+SKU014,Polypropylene 25kg,60,18,2025-05-11T00:00:00Z,Warehouse C - Shelf 5,Low
+SKU015,ABS plastic 25kg,200,12,2025-05-11T00:00:00Z,Warehouse C - Shelf 6,OK

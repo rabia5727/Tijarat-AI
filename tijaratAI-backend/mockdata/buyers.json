@@ -1,20 +1,19 @@
-[
-  {
-    "buyer_id": "BUY_001",
-    "name": "Acme Retail",
-    "email": "purchasing@acmeretail.com",
-    "active_order_skus": ["Widget_A", "Widget_B"]
-  },
-  {
-    "buyer_id": "BUY_002",
-    "name": "Global Distributors",
-    "email": "orders@globaldist.com",
-    "active_order_skus": ["Widget_C"]
-  },
-  {
-    "buyer_id": "BUY_003",
-    "name": "Local Shop",
-    "email": "contact@localshop.com",
-    "active_order_skus": ["Widget_A"]
-  }
-]
+{
+  "buyers": [
+    { "buyer_id": "BUY001", "name": "Tariq Electronics", "city": "Lahore", "active_order_skus": ["SKU001", "SKU004"], "order_value_pkr": 380000, "contact": "tariq@telec.pk", "email": "rabeeea.noor+tariq@gmail.com" },
+    { "buyer_id": "BUY002", "name": "Metro Distributors", "city": "Karachi", "active_order_skus": ["SKU001", "SKU002"], "order_value_pkr": 620000, "contact": "orders@metrodist.pk", "email": "rabeeea.noor+metro@gmail.com" },
+    { "buyer_id": "BUY003", "name": "Pak Mobile Hub", "city": "Islamabad", "active_order_skus": ["SKU003", "SKU006"], "order_value_pkr": 290000, "contact": "pakmobile@hub.pk", "email": "pakmobile@hub.pk" },
+    { "buyer_id": "BUY004", "name": "Sunrise Tech Lahore", "city": "Lahore", "active_order_skus": ["SKU001"], "order_value_pkr": 190000, "contact": "info@sunrisetech.pk", "email": "rabeeea.noor+sunrise@gmail.com" },
+    { "buyer_id": "BUY005", "name": "Al-Hamd Traders", "city": "Faisalabad", "active_order_skus": ["SKU011", "SKU014"], "order_value_pkr": 450000, "contact": "alhamd@traders.pk", "email": "alhamd@traders.pk" },
+    { "buyer_id": "BUY006", "name": "Qaiser Plastics", "city": "Lahore", "active_order_skus": ["SKU011"], "order_value_pkr": 210000, "contact": "qaiser@plastics.pk", "email": "qaiser@plastics.pk" },
+    { "buyer_id": "BUY007", "name": "Zain Electronics", "city": "Multan", "active_order_skus": ["SKU002", "SKU005"], "order_value_pkr": 175000, "contact": "zain@elec.pk", "email": "zain@elec.pk" },
+    { "buyer_id": "BUY008", "name": "City Centre Mobiles", "city": "Rawalpindi", "active_order_skus": ["SKU001", "SKU003"], "order_value_pkr": 540000, "contact": "ccm@mobile.pk", "email": "rabeeea.noor+citycentre@gmail.com" },
+    { "buyer_id": "BUY009", "name": "National Supply Co.", "city": "Peshawar", "active_order_skus": ["SKU013", "SKU015"], "order_value_pkr": 320000, "contact": "national@supply.pk", "email": "national@supply.pk" },
+    { "buyer_id": "BUY010", "name": "Bright Future Traders", "city": "Quetta", "active_order_skus": ["SKU009"], "order_value_pkr": 115000, "contact": "bright@future.pk", "email": "bright@future.pk" },
+    { "buyer_id": "BUY011", "name": "Hamza Electronics", "city": "Gujranwala", "active_order_skus": ["SKU001", "SKU006"], "order_value_pkr": 280000, "contact": "hamza@elec.pk", "email": "rabeeea.noor+hamza@gmail.com" },
+    { "buyer_id": "BUY012", "name": "Sialkot Tech Mart", "city": "Sialkot", "active_order_skus": ["SKU004", "SKU007"], "order_value_pkr": 95000, "contact": "stm@sialkot.pk", "email": "stm@sialkot.pk" },
+    { "buyer_id": "BUY013", "name": "Crescent Chemicals", "city": "Lahore", "active_order_skus": ["SKU011", "SKU012"], "order_value_pkr": 410000, "contact": "crescent@chem.pk", "email": "crescent@chem.pk" },
+    { "buyer_id": "BUY014", "name": "Galaxy Mobile Zone", "city": "Karachi", "active_order_skus": ["SKU002", "SKU003"], "order_value_pkr": 350000, "contact": "galaxy@mobile.pk", "email": "galaxy@mobile.pk" },
+    { "buyer_id": "BUY015", "name": "Rehman Distributors", "city": "Hyderabad", "active_order_skus": ["SKU001", "SKU011"], "order_value_pkr": 490000, "contact": "rehman@dist.pk", "email": "rabeeea.noor+rehman@gmail.com" }
+  ]
+}

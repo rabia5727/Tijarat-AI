@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../providers/analysis_provider.dart';
 import 'action_plan_screen.dart';
 
 class ConflictResolutionScreen extends StatefulWidget {
@@ -33,6 +35,14 @@ class _ConflictResolutionScreenState extends State<ConflictResolutionScreen>
 
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<AnalysisProvider>();
+    final conflict = provider.conflictResolved.isNotEmpty 
+        ? provider.conflictResolved[0] 
+        : null;
+    final warehouseStock = conflict?['warehouse_stock']?.toString() ?? '450';
+    final dashboardStock = conflict?['trusted_stock']?.toString() ?? '70';
+    final reason = conflict?['reason'] ?? 'Warehouse CSV is stale. Trusting live dashboard.';
+
     return Scaffold(
       backgroundColor: const Color(0xFFF6F5F9),
       body: SafeArea(
@@ -185,7 +195,7 @@ class _ConflictResolutionScreenState extends State<ConflictResolutionScreen>
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  "450 units",
+                                  "$warehouseStock units",
                                   style: GoogleFonts.urbanist(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w900,
@@ -245,7 +255,7 @@ class _ConflictResolutionScreenState extends State<ConflictResolutionScreen>
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  "70 units",
+                                  "$dashboardStock units",
                                   style: GoogleFonts.urbanist(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w900,
@@ -314,7 +324,7 @@ class _ConflictResolutionScreenState extends State<ConflictResolutionScreen>
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            "The warehouse ledger shows high volume but hasn't been synchronized since the port clearance event. The Live Dashboard reflects the most recent 380 units outgoing transaction recorded at 09:42 PKT today. I am prioritizing the high-velocity data stream for accuracy.",
+                            reason,
                             style: GoogleFonts.urbanist(
                               fontSize: 13,
                               fontWeight: FontWeight.w400,
@@ -364,7 +374,7 @@ class _ConflictResolutionScreenState extends State<ConflictResolutionScreen>
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            "Stock Verified: 70 units",
+                            "Stock Verified: $dashboardStock units",
                             style: GoogleFonts.urbanist(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,

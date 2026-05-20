@@ -1,31 +1,17 @@
 {
-  "timestamp": "2026-05-16T10:15:00Z",
-  "events": [
-    {
-      "event_type": "sales_surge",
-      "affected_products": [
-        "Widget_A",
-        "Widget_B"
-      ],
-      "severity": "medium",
-      "timestamp": "2026-05-16T10:10:00Z"
-    }
-  ],
+  "source": "Sales Dashboard",
+  "last_updated": "2025-05-14T09:30:00Z",
+  "note": "LIVE DATA — updated every 15 minutes",
   "stock_data": [
-    {
-      "product_id": "Widget_A",
-      "stock_level": 150,
-      "timestamp": "2026-05-16T10:00:00Z"
-    },
-    {
-      "product_id": "Widget_B",
-      "stock_level": 260,
-      "timestamp": "2026-05-16T10:00:00Z"
-    },
-    {
-      "product_id": "Widget_C",
-      "stock_level": 40,
-      "timestamp": "2026-05-16T10:00:00Z"
-    }
-  ]
+    { "sku_id": "SKU001", "sku_name": "Samsung A15 (import)", "stock_quantity": 70, "daily_sales_velocity": 190, "timestamp": "2025-05-14T09:30:00Z", "projected_stockout_hours": 9, "demand_trend": "spike +85%" },
+    { "sku_id": "SKU002", "sku_name": "Samsung A05 (import)", "stock_quantity": 210, "daily_sales_velocity": 95, "timestamp": "2025-05-14T09:30:00Z", "projected_stockout_hours": 106 },
+    { "sku_id": "SKU003", "sku_name": "Xiaomi Redmi 13C", "stock_quantity": 95, "daily_sales_velocity": 42, "timestamp": "2025-05-14T09:30:00Z", "projected_stockout_hours": 108 },
+    { "sku_id": "SKU004", "sku_name": "USB-C cables bulk", "stock_quantity": 45, "daily_sales_velocity": 18, "timestamp": "2025-05-14T09:30:00Z", "projected_stockout_hours": 120 },
+    { "sku_id": "SKU011", "sku_name": "PVC resin 25kg bag", "stock_quantity": 180, "daily_sales_velocity": 30, "timestamp": "2025-05-14T09:30:00Z", "demand_trend": "rising +20%" }
+  ],
+  "events": [
+    { "event_type": "demand_spike", "affected_skus": ["SKU001"], "severity": "critical", "timestamp": "2025-05-14T07:00:00Z", "note": "Samsung A15 demand up 85% in 48 hours" },
+    { "event_type": "port_delay_impact", "affected_skus": ["SKU001","SKU002","SKU003","SKU011"], "severity": "high", "timestamp": "2025-05-14T08:00:00Z", "note": "Karachi port backlog affecting inbound shipments" }
+  ],
+  "top_risk_sku": "SKU001"
 }
